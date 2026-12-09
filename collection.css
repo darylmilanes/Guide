@@ -1,0 +1,16 @@
+
+/* Spiritual Collection v2.0 — shared design foundation */
+:root{--collection-primary:#004080;--collection-bg:#fafeff;--collection-surface:#fff;--collection-text:#474747;--collection-highlight:#f1c40f;--collection-border:#d8e0ea;--collection-card:28px;--collection-dialog:32px;--collection-pill:999px;--collection-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--bg:var(--collection-bg);--text:var(--collection-text);--radius:var(--collection-card);--border:var(--collection-border)}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:16px}
+body{font-family:var(--collection-font);font-size:14px;line-height:1.55;background:var(--collection-bg);color:var(--collection-text)}
+header{background:var(--collection-primary);color:#fff;box-shadow:none;border:0;min-height:64px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}
+header h1,header .brand,header .site-title{font-family:var(--collection-font);font-size:18px;font-style:normal;font-weight:700;letter-spacing:0;text-shadow:none;color:#fff;line-height:1.25}
+.collection-version{position:absolute;left:12px;bottom:5px;color:#fff;font-size:10px;opacity:.8;line-height:1}
+input,select,textarea{font-family:inherit;font-size:16px}
+input:not([type=checkbox]):not([type=radio]),select{min-height:46px;border-radius:999px}
+textarea{border-radius:26px}
+button{font-family:inherit;min-height:44px}
+:focus-visible{outline:2px solid #4a90e2!important;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:0.01ms!important;animation-duration:0.01ms!important}}
+.header{padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;min-height:64px}.header .header-content{padding:0 48px}.header .site-title{font-size:18px}.header .tagline{font-size:11px}.toc-toggle{left:auto;right:12px;width:44px;height:44px;padding:0;color:white;box-shadow:none;border-radius:999px}.toc-toggle:hover,.toc-toggle:focus{background:#ffffff22;color:white}.main{padding:0 12px;gap:12px}.toc{border:0;padding:12px;order:2}.content{order:1;min-width:0;padding:12px 0 calc(32px + env(safe-area-inset-bottom,0px));font-size:16px}.welcome,.reflection-card,.discover-container,.reading pre{border:1px solid var(--collection-border);border-radius:28px;background:#fff;padding:16px;box-shadow:none}.reading pre{font-family:Georgia,serif;font-size:17px;line-height:1.65}.reading h1,.welcome h2{font-size:20px;color:#004080}.reflection-card h3,.toc h2{font-size:15px}.toc h3{font-size:14px}.toc button{width:100%;padding:8px 10px;font-size:14px;border-radius:999px}.back-btn,.discover-btn{border-radius:999px;box-shadow:none;background:#004080}.toc button[aria-current=true]{background:#00408012;color:#004080;font-weight:600}@media(max-width:900px){.toc{left:auto;right:0;transform:translateX(100%);border:0;width:min(82vw,340px);background:rgba(250,254,255,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:none;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(24px + env(safe-area-inset-bottom,0px));visibility:hidden}body.toc-open .toc{visibility:visible;transform:translateX(0)}.toc-overlay{background:rgba(250,254,255,.28);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:1350}.content{padding:12px 0 32px}}

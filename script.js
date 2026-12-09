@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const li = document.createElement("li");
             const btn = document.createElement("button");
             btn.textContent = item;
-            btn.onclick = () => { renderContent(section.id, item); maybeCloseTOC(); };
+            btn.onclick = () => { toc.querySelectorAll("[aria-current]").forEach(el => el.removeAttribute("aria-current")); btn.setAttribute("aria-current","true"); renderContent(section.id, item); maybeCloseTOC(); };
             li.appendChild(btn);
             list.appendChild(li);
           });
@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const li = document.createElement("li");
           const btn = document.createElement("button");
           btn.textContent = item;
-          btn.onclick = () => { renderContent(section.id, item); maybeCloseTOC(); };
+          btn.onclick = () => { toc.querySelectorAll("[aria-current]").forEach(el => el.removeAttribute("aria-current")); btn.setAttribute("aria-current","true"); renderContent(section.id, item); maybeCloseTOC(); };
           li.appendChild(btn);
           list.appendChild(li);
         });
