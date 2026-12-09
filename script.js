@@ -74,16 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // TOC toggle behavior for narrow screens
-  const tocToggle = document.getElementById('tocToggle');
-  const tocOverlay = document.getElementById('tocOverlay');
-
-  function openTOC() { document.body.classList.add('toc-open'); tocOverlay.setAttribute('aria-hidden', 'false'); }
-  function closeTOC() { document.body.classList.remove('toc-open'); tocOverlay.setAttribute('aria-hidden', 'true'); }
-  function maybeCloseTOC() { if (window.matchMedia('(max-width: 900px)').matches) closeTOC(); }
-
-  if (tocToggle) tocToggle.addEventListener('click', () => { if (document.body.classList.contains('toc-open')) closeTOC(); else openTOC(); });
-  if (tocOverlay) tocOverlay.addEventListener('click', closeTOC);
+  function maybeCloseTOC() { window.closeCollectionDrawer?.(); }
 
   function renderContent(categoryId, itemName) {
     const data = CONTENT?.[categoryId]?.[itemName];
