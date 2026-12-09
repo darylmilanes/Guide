@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (year) year.textContent = new Date().getFullYear();
 
   buildTOC();
-  const search=document.createElement("div"); search.className="collection-search"; search.innerHTML='<input type="search" aria-label="Search guide topics" placeholder="Search topics…">'; toc.before(search); const empty=document.createElement("p"); empty.className="collection-empty"; empty.textContent="No matching topics."; empty.hidden=true; toc.after(empty); search.querySelector("input").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase(); let count=0; toc.querySelectorAll(".toc-section").forEach(section=>{let n=0; section.querySelectorAll("li").forEach(li=>{const match=li.textContent.toLowerCase().includes(q);li.hidden=!match;if(match)n++});section.hidden=!n;count+=n;section.querySelectorAll("ul").forEach(ul=>{ul.hidden=!Array.from(ul.children).some(li=>!li.hidden);const heading=ul.previousElementSibling;if(heading?.classList.contains("toc-subheading"))heading.hidden=ul.hidden})});empty.hidden=count>0});
+  const search=document.createElement("div"); search.className="collection-search"; search.innerHTML='<input type="search" aria-label="Search guide topics" placeholder="Search topics…">'; toc.before(search); const empty=document.createElement("p"); empty.className="collection-empty"; empty.textContent="No matching topics."; empty.hidden=true; toc.after(empty); search.querySelector("input").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase(); let count=0; toc.querySelectorAll(".toc-section").forEach(section=>{let n=0; section.querySelectorAll("li").forEach(li=>{const match=li.textContent.toLowerCase().includes(q)||section.querySelector("h2")?.textContent.toLowerCase().includes(q)||li.closest("ul")?.previousElementSibling?.matches("h3")&&li.closest("ul").previousElementSibling.textContent.toLowerCase().includes(q);li.hidden=!match;if(match)n++});section.hidden=!n;count+=n;section.querySelectorAll("ul").forEach(ul=>{ul.hidden=!Array.from(ul.children).some(li=>!li.hidden);const heading=ul.previousElementSibling;if(heading?.classList.contains("toc-subheading"))heading.hidden=ul.hidden})});empty.hidden=count>0});
 
   function buildTOC() {
     toc.innerHTML = "";
@@ -110,6 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       content.scrollTop = 0;
     }
+    window.scrollTo(0,0);
 
     // Auto-close TOC on mobile after rendering content
     maybeCloseTOC();
