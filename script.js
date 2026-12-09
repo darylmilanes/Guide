@@ -119,7 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function buildWelcome() {
     content.innerHTML = `
       <div class="welcome collection-reading">
-        <h2>Welcome to <span>Guide</span></h2>
+        <h2 class="collection-about">About <span>Guide</span></h2><p class="collection-about-subtitle">A Spiritual Compass</p>
         <p><strong>Guide</strong> is a gentle reading companion designed to help you engage thoughtfully with the life and teachings of Jesus. Each topic pairs Scripture with concise explanations, guided questions, and short reflections so you can read with clarity and grow in understanding.</p>
         <p>Use the table of contents to choose a topic. Passages, explanations, and reflection prompts will appear in the main reading area. These materials are suitable for personal study, small groups, or quiet contemplation.</p>
 
