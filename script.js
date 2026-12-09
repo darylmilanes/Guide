@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (year) year.textContent = new Date().getFullYear();
 
   buildTOC();
+  const search=document.createElement("div"); search.className="collection-search"; search.innerHTML='<input type="search" aria-label="Search guide topics" placeholder="Search topics…">'; toc.before(search); const empty=document.createElement("p"); empty.className="collection-empty"; empty.textContent="No matching topics."; empty.hidden=true; toc.after(empty); search.querySelector("input").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase(); let count=0; toc.querySelectorAll(".toc-section").forEach(section=>{let n=0; section.querySelectorAll("li").forEach(li=>{const match=li.textContent.toLowerCase().includes(q);li.hidden=!match;if(match)n++});section.hidden=!n;count+=n;section.querySelectorAll("ul").forEach(ul=>{ul.hidden=!Array.from(ul.children).some(li=>!li.hidden);const heading=ul.previousElementSibling;if(heading?.classList.contains("toc-subheading"))heading.hidden=ul.hidden})});empty.hidden=count>0});
 
   function buildTOC() {
     toc.innerHTML = "";
@@ -84,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     content.innerHTML = `
-      <article class="reading">
+      <article class="reading collection-reading">
         <h1>${itemName}</h1>
         <div class="verses">${data.verses.join(" | ")}</div>
         <pre>${data.scripture}</pre>
@@ -116,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function buildWelcome() {
     content.innerHTML = `
-      <div class="welcome">
+      <div class="welcome collection-reading">
         <h2>Welcome to <span>Guide</span></h2>
         <p><strong>Guide</strong> is a gentle reading companion designed to help you engage thoughtfully with the life and teachings of Jesus. Each topic pairs Scripture with concise explanations, guided questions, and short reflections so you can read with clarity and grow in understanding.</p>
         <p>Use the table of contents to choose a topic. Passages, explanations, and reflection prompts will appear in the main reading area. These materials are suitable for personal study, small groups, or quiet contemplation.</p>
